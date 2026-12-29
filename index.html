@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="nl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ons nieuwe huis</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -53,18 +53,40 @@ ul{margin:0;padding:0;list-style:none}
 #warn li,#swarn li{color:var(--warn);font-size:14px;padding:3px 0}
 #warn button{color:inherit;width:100%;text-align:left;padding:6px 10px;margin-bottom:6px;line-height:1.3}
 [hidden]{display:none!important}
-@media(max-width:820px){body{grid-template:auto minmax(0,1fr) 30%/minmax(0,1fr)}aside{border-left:0;border-top:1px solid var(--line)}h1{flex:1;font-size:19px}#share{min-height:40px}header{gap:6px;padding:8px 10px}.seg button{padding:0 7px;font-size:13px}.tools{gap:5px;left:8px;top:8px;right:8px}.tools button{padding:0 9px;font-size:13px;min-height:40px}#hint:not(.on){display:none}#hint{font-size:13px}#labels .room small{display:none}}
+#menu,#bar,#b-close{display:none}#opts{display:contents}button{touch-action:manipulation}
+html{-webkit-text-size-adjust:100%;overscroll-behavior:none}
+@media(max-width:820px),(max-height:500px){
+body{display:block;position:fixed;inset:0;height:auto}main{position:absolute;inset:0}
+header{position:absolute;z-index:4;top:0;left:0;right:0;border:0;padding:calc(8px + env(safe-area-inset-top)) 10px 0;gap:8px;pointer-events:none;flex-wrap:nowrap}
+header>*{pointer-events:auto}h1,#share span{display:none}
+#menu,#bar button,#share{box-shadow:0 1px 5px #0004}#menu{display:block;flex:1;font-size:15px;padding:0 10px;font-weight:600;text-align:left;line-height:1.2}
+#opts{display:none;position:absolute;top:100%;left:10px;right:10px;margin-top:8px;background:var(--bg);border-radius:12px;padding:10px;box-shadow:0 3px 18px #0006;gap:8px;flex-direction:column;max-height:calc(100dvh - 80px);overflow-y:auto}
+.menu #opts{display:flex}#opts .seg button{flex:1;padding:0 4px;font-size:14px;min-height:42px}
+.tools{position:static;gap:8px}.tools button{box-shadow:none;font-size:14px;padding:0 11px;flex:1 0 auto}main>.tools,#undo{display:none}
+#bar{display:flex;position:absolute;z-index:2;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));gap:6px;justify-content:center;pointer-events:none}#bar button{pointer-events:auto;padding:0 11px;font-size:15px;white-space:nowrap}
+#pad{bottom:calc(14px + env(safe-area-inset-bottom));grid-template-columns:repeat(3,54px)}#pad button{min-height:54px}
+#hint:not(.on){display:none}#hint{bottom:calc(66px + env(safe-area-inset-bottom));font-size:14px}#labels .room{font-size:12px;padding:1px 5px}#labels .room small{display:none}
+#got{z-index:3;bottom:calc(10px + env(safe-area-inset-bottom))}
+aside{display:none;position:absolute;z-index:5;left:0;right:0;bottom:0;height:62%;background:var(--bg);border:0;border-radius:16px 16px 0 0;box-shadow:0 -3px 18px #0005;padding:0 16px calc(16px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+.sheet aside{display:block}#b-close{display:block;position:sticky;top:0;z-index:1;width:calc(100% + 32px);margin:0 -16px 12px;border:0;border-bottom:1px solid var(--line);border-radius:0;font-weight:600;background:var(--bg)}}
+@media(max-height:500px) and (orientation:landscape){
+header{right:auto;width:158px;flex-direction:column;align-items:stretch;padding:10px 0 0 calc(10px + env(safe-area-inset-left))}#menu{flex:none;padding:8px 12px}
+#opts{top:10px;left:100%;right:auto;margin:0 0 0 8px;width:400px;max-height:calc(100dvh - 20px)}
+#bar{left:auto;right:calc(10px + env(safe-area-inset-right));top:10px;bottom:10px;flex-direction:column;justify-content:flex-start;width:128px}#hint{left:180px;bottom:10px;max-width:calc(100% - 330px)}
+#pad{right:calc(14px + env(safe-area-inset-right))}#got{left:180px}
+aside{left:auto;top:0;height:auto;width:min(360px,50%);border-radius:0;padding-right:calc(16px + env(safe-area-inset-right))}}
 </style></head><body>
-<header><h1>Ons nieuwe huis</h1><button id="share" class="main">Deel indeling</button>
+<header><h1>Ons nieuwe huis</h1><button id="menu" aria-expanded="false" aria-controls="opts"></button><button id="share" class="main">Deel<span> indeling</span></button><div id="opts">
 <div class="seg" id="floors" role="group" aria-label="Verdieping"><button data-v="0">Begane grond</button><button data-v="1">1e verdieping</button><button data-v="2">Zolder</button><button data-v="3">Tuin</button></div>
 <div class="seg" id="views" role="group" aria-label="Weergave"><button data-v="2d">Plattegrond</button><button data-v="3d">3D</button><button data-v="walk">Rondlopen</button></div>
-<div class="seg" id="vars" role="group" aria-label="Indeling"><button data-v="A">Idee A</button><button data-v="B">Idee B</button><button data-v="C">Idee C</button></div>
+<div class="seg" id="vars" role="group" aria-label="Indeling"><button data-v="A">Idee A</button><button data-v="B">Idee B</button><button data-v="C">Idee C</button></div></div>
 </header>
 <main><canvas id="c" tabindex="0" aria-label="Plattegrond met meubels"></canvas><div id="labels"></div>
 <div class="tools"><button id="undo">Ongedaan maken</button><button id="measure" aria-pressed="false">Meten</button><button id="haard" aria-pressed="false" hidden>Haard tonen</button><button id="pui" aria-pressed="false" hidden>Huidige pui tonen</button><button id="walls" aria-pressed="false">Hoge muren</button><button id="fit">Beeld herstellen</button></div>
 <div id="pad" hidden><span></span><button data-k="ArrowUp" aria-label="Vooruit">↑</button><span></span><button data-k="ArrowLeft" aria-label="Draai links">←</button><button data-k="ArrowDown" aria-label="Achteruit">↓</button><button data-k="ArrowRight" aria-label="Draai rechts">→</button></div>
+<div id="bar" role="group" aria-label="Snelknoppen"><button id="b-add" class="main">+ Meubels</button><button id="b-warn"></button><button id="b-undo">Ongedaan</button><button id="b-rot" class="main">Draai</button><button id="b-edit">Aanpassen</button><button id="b-del">Verwijder</button><button id="b-done">Klaar</button></div>
 <div id="hint" role="status"></div><div id="got" role="status" hidden><p id="got-t"></p><div class="btns"><button id="got-y" class="main">Overnemen</button><button id="got-n">Mijn indeling houden</button></div></div><div id="load">Het huis wordt opgebouwd…</div></main>
-<aside>
+<aside><button id="b-close">Sluiten</button>
 <section id="sel" hidden><h2>Gekozen meubel</h2>
 <label>Naam<input id="f-n" maxlength="60"></label>
 <div class="row"><label>Breedte cm<input id="f-w" type="number" min="5" max="600"></label><label>Diepte cm<input id="f-d" type="number" min="2" max="600"></label><label>Hoogte cm<input id="f-h" type="number" min="1" max="300"></label></div>
@@ -83,6 +105,16 @@ ul{margin:0;padding:0;list-style:none}
 <script>
 {
 const $=i=>document.getElementById(i),T=window.THREE;
+/* ---------- telefoon: huis schermvullend, keuzes achter knoppen ---------- */
+const phone=matchMedia('(max-width:820px),(max-height:500px)'),bc=document.body.classList,tools=document.querySelector('.tools');
+const menu=o=>{bc.toggle('menu',o);$('menu').setAttribute('aria-expanded',o)};
+const dock=()=>{(phone.matches?$('opts'):document.querySelector('main')).append(tools);menu(false);bc.remove('sheet')};dock();
+const sheet=id=>{menu(false);bc.add('sheet');const a=document.querySelector('aside');a.scrollTop=0;if(id)a.scrollTop=$(id).offsetTop-60};
+$('menu').onclick=()=>menu(!bc.contains('menu'));$('opts').addEventListener('click',e=>e.target.closest('button')&&menu(false));$('b-close').onclick=()=>bc.remove('sheet');
+$('b-add').onclick=()=>sheet();$('b-edit').onclick=()=>sheet();$('b-warn').onclick=()=>sheet('warnbox');
+for(const[a,b]of[['b-undo','undo'],['b-rot','r90'],['b-del','del'],['b-done','done']])$(a).onclick=()=>$(b).click();
+function bar(){const on=i=>[...$(i).children].find(b=>b.getAttribute('aria-pressed')==='true')?.textContent||'';$('menu').textContent='☰ '+[on('floors'),on('views'),on('vars')].join(' · ');
+ const s=!!sel,n=$('warnbox').hidden?0:$('warn').children.length;$('bar').hidden=view==='walk';for(const i of['b-add','b-undo'])$(i).hidden=s;for(const i of['b-rot','b-edit','b-del','b-done'])$(i).hidden=!s;$('b-warn').hidden=s||!n;$('b-warn').textContent='Past niet: '+n;$('b-undo').disabled=!undo.length}
 const H=2.6;
 /* ---------- Huis: coördinaten in pixels van de verkooptekening, omgerekend naar meters ----------
    walls [x0,y0,x1,y1]; poly = schuine stukken; open [x0,y0,x1,y1,soort,onderkant,bovenkant] */
@@ -330,7 +362,21 @@ function snap(i){if(i.r%90)return;for(const g of gaps(i))if(g.t<.09&&g.t>-.12&&M
 /* ---------- tekenen ---------- */
 const cam={t:new T.Vector3(2.4,0,6),th:.75,ph:.85,r:17,zoom:7.6,yaw:0,pit:0,pos:new T.Vector3()};
 let labs=[],dirty=true;const draw=()=>{dirty=true};
-function resetCam(){const f=FL[floor];if(f.garden){const a=cv.clientWidth/cv.clientHeight||1;cam.t.set(.2,0,-6.7);cam.th=-.35;cam.ph=.78;cam.r=23*Math.max(1,1.05/a);cam.zoom=Math.max(9.6,5.9/a);cam.pos.set(f.walk[0],1.62,f.walk[1]);cam.yaw=f.walk[2];cam.pit=-.05;draw();return}cam.t.set(floor?2.5:1.2,0,floor?5:6.3);cam.th=-.6;cam.ph=.72;const a=cv.clientWidth/cv.clientHeight||1;cam.r=(floor?13:17)*Math.max(1,1.05/a);cam.zoom=Math.max(floor?6.3:7.9,(floor?3.4:5)/a);cam.pos.set(mx(f,f.walk[0]),1.62,mz(f,f.walk[1]));cam.yaw=f.walk[2];cam.pit=-.1;draw()}
+let rot=false,moved=false;
+/* kiest op de telefoon stand en afstand zo dat de verdieping het vrije beeld vult */
+function fitPhone(){const f=FL[floor],W=cv.clientWidth||1,Hh=cv.clientHeight||1,a=W/Hh,land=a>1.1;let B=[-5.02,-14.1,5.36,.6];
+ if(!f.garden){const w=f.walls;B=[mx(f,Math.min(...w.map(q=>q[0]))),mz(f,Math.min(...w.map(q=>q[1]))),mx(f,Math.max(...w.map(q=>q[2]))),mz(f,Math.max(...w.map(q=>q[3])))]}
+ const top=land?8:62,bot=land?8:66,side=land?150:8,uw=W-2*side,uh=Hh-top-bot,bw=B[2]-B[0],bh=B[3]-B[1],cx=(B[0]+B[2])/2,cz=(B[1]+B[3])/2;
+ rot=view==='2d'&&land;cam.t.set(cx,0,cz);
+ if(view==='2d'){const k=Math.max((rot?bh:bw)/uw,(rot?bw:bh)/uh)*1.03,o=(bot-top)/2*k;cam.zoom=k*Hh/2;if(rot)cam.t.x-=o;else cam.t.z+=o;draw();return}
+ cam.th=land?-1.32:-.22;cam.ph=land?.62:.5;const y1=high?H:1.1,pts=[];for(const x of[B[0],B[2]])for(const z of[B[1],B[3]])for(const y of[0,y1])pts.push([x,y,z]);
+ const tn=Math.tan(21*Math.PI/180),v=new T.Vector3(),c=new T.PerspectiveCamera(42,a,.1,200),s=Math.sin(cam.th),q=Math.cos(cam.th);cam.r=22;
+ for(let n=0;n<14;n++){c.position.set(cam.t.x+cam.r*Math.sin(cam.ph)*s,cam.r*Math.cos(cam.ph),cam.t.z+cam.r*Math.sin(cam.ph)*q);c.lookAt(cam.t);c.updateMatrixWorld();let x0=9,x1=-9,y0=9,yy=-9;
+  for(const p of pts){v.set(...p).project(c);x0=Math.min(x0,v.x);x1=Math.max(x1,v.x);y0=Math.min(y0,v.y);yy=Math.max(yy,v.y)}
+  const mxx=(x0+x1)/2*cam.r*tn*a,my=((y0+yy)/2-(bot-top)/Hh)*cam.r*tn/Math.cos(cam.ph);cam.t.x+=mxx*q-my*s;cam.t.z+=-mxx*s-my*q;
+  cam.r=Math.min(55,Math.max(5,cam.r*Math.max((x1-x0)/(2*uw/W),(yy-y0)/(2*uh/Hh))))}
+ draw()}
+function resetCam(){moved=false;if(phone.matches&&view!=='walk'){fitPhone();return}rot=false;const f=FL[floor];if(f.garden){const a=cv.clientWidth/cv.clientHeight||1;cam.t.set(.2,0,-6.7);cam.th=-.35;cam.ph=.78;cam.r=23*Math.max(1,1.05/a);cam.zoom=Math.max(9.6,5.9/a);cam.pos.set(f.walk[0],1.62,f.walk[1]);cam.yaw=f.walk[2];cam.pit=-.05;draw();return}cam.t.set(floor?2.5:1.2,0,floor?5:6.3);cam.th=-.6;cam.ph=.72;const a=cv.clientWidth/cv.clientHeight||1;cam.r=(floor?13:17)*Math.max(1,1.05/a);cam.zoom=Math.max(floor?6.3:7.9,(floor?3.4:5)/a);cam.pos.set(mx(f,f.walk[0]),1.62,mz(f,f.walk[1]));cam.yaw=f.walk[2];cam.pit=-.1;draw()}
 function lab(cls,x,y,z,a,b){labs.push({cls,v:new T.Vector3(x,y,z),a,b})}
 function overlay(){clear(over);labs=[];const f=FL[floor];
  const line=(a,b,c)=>{const l=new T.Line(new T.BufferGeometry().setFromPoints([a,b]),new T.LineBasicMaterial({color:c,depthTest:false}));l.renderOrder=9;over.add(l)};
@@ -342,8 +388,8 @@ function overlay(){clear(over);labs=[];const f=FL[floor];
 const camera=()=>view==='2d'?ort:per;
 function frame(){requestAnimationFrame(frame);const moving=walkStep();if(!dirty&&!moving)return;dirty=false;
  const W=cv.clientWidth,Hh=cv.clientHeight;if(!W||!Hh)return;const pr=ren.getPixelRatio();if(cv.width!==Math.floor(W*pr)||cv.height!==Math.floor(Hh*pr))ren.setSize(W,Hh,false);
- const a=W/Hh;if(view==='2d'){ort.left=-cam.zoom*a;ort.right=cam.zoom*a;ort.top=cam.zoom;ort.bottom=-cam.zoom;ort.position.set(cam.t.x,30,cam.t.z);ort.up.set(0,0,-1);ort.lookAt(cam.t.x,0,cam.t.z);ort.updateProjectionMatrix()}
- else{per.aspect=a;per.fov=view==='walk'?66:42;if(view==='walk'){per.position.copy(cam.pos);per.rotation.set(cam.pit,cam.yaw,0,'YXZ')}else{per.position.set(cam.t.x+cam.r*Math.sin(cam.ph)*Math.sin(cam.th),cam.r*Math.cos(cam.ph),cam.t.z+cam.r*Math.sin(cam.ph)*Math.cos(cam.th));per.lookAt(cam.t)}per.updateProjectionMatrix()}
+ const a=W/Hh;if(view==='2d'){ort.left=-cam.zoom*a;ort.right=cam.zoom*a;ort.top=cam.zoom;ort.bottom=-cam.zoom;ort.position.set(cam.t.x,30,cam.t.z);ort.up.set(rot?1:0,0,rot?0:-1);ort.lookAt(cam.t.x,0,cam.t.z);ort.updateProjectionMatrix()}
+ else{per.aspect=a;per.fov=view==='walk'?(a<.8?82:66):42;if(view==='walk'){per.position.copy(cam.pos);per.rotation.set(cam.pit,cam.yaw,0,'YXZ')}else{per.position.set(cam.t.x+cam.r*Math.sin(cam.ph)*Math.sin(cam.th),cam.r*Math.cos(cam.ph),cam.t.z+cam.r*Math.sin(cam.ph)*Math.cos(cam.th));per.lookAt(cam.t)}per.updateProjectionMatrix()}
  overlay();const c=camera();c.updateMatrixWorld();ren.render(sc,c);
  for(const l of labs){const v=l.v.clone().project(c);l.e.style.left=(v.x+1)/2*W+'px';l.e.style.top=(1-v.y)/2*Hh+'px';l.e.hidden=v.z>1}}
 
@@ -395,8 +441,8 @@ function panel(){const i=items.get(sel),l=here(),all=[...items.values()].filter(
  $('warn').replaceChildren(...w.map(([x,y])=>{const e=document.createElement('li'),b=document.createElement('button');b.textContent=x.n+': '+y.join('; ');b.onclick=()=>pick(x.id);e.append(b);return e}));
  const sum=all.reduce((a,x)=>a+(+x.p||0),0);$('total').textContent=all.length+' meubels in huis en tuin'+(sum?', samen € '+sum.toLocaleString('nl-NL'):'')+'.';
  const to=vr==='A'?'B':vr==='B'?'C':'A',n=[...items.values()].some(x=>x.v===to&&x.f===floor);$('copy').textContent=(floor===3?'Kopieer de tuin':'Kopieer deze verdieping')+' naar idee '+to;$('copy').disabled=!l.length||n;$('copy').title=n?'Deze verdieping is in idee '+to+' al ingericht':'';$('copy').onclick=()=>{change(l.map(x=>{const id=uid();return[id,{...x,id,v:to}]}));set('v',to)};
- $('undo').disabled=!undo.length}
-function pick(id){sel=id;if(id&&view==='walk')set('w','3d');panel();draw();if(id)$('sel').scrollIntoView({block:'nearest'})}
+ $('undo').disabled=!undo.length;bar()}
+function pick(id){bc.remove('sheet');sel=id;if(id&&view==='walk')set('w','3d');panel();draw();if(id)$('sel').scrollIntoView({block:'nearest'})}
 function hint(){$('hint').className=measuring?'on':'';$('hint').textContent=measuring?(mpts.length===1?'Klik het tweede punt aan.':'Klik twee punten aan om de afstand te meten.'):view==='walk'?'Sleep om rond te kijken. Loop met de pijltjes of W A S D.':view==='2d'?'Sleep een meubel om het te verplaatsen. Scroll om te zoomen.':'Sleep een meubel, of sleep ernaast om het huis te draaien. Rechts slepen verschuift.'}
 function set(k,v){if(k==='f'){floor=+v;sel=null;mpts=[]}if(k==='w'){view=v;mpts=[];measuring=false}if(k==='v'){vr=v;sel=null}
  keepUi();for(const[id,x]of[['floors',floor],['views',view],['vars',vr]])for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v==x);
@@ -419,10 +465,10 @@ $('seed').onclick=()=>{change(SEED.map(s=>{const c=cat(s[1]),z=s[5]||[c[2],c[3],
 const ray=new T.Raycaster(),ptr=new Map();let act=null;
 const cast=e=>{const b=cv.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2),camera())};
 const ground=y=>{const v=new T.Vector3();return ray.ray.intersectPlane(new T.Plane(new T.Vector3(0,1,0),-y),v)?v:null};
-const pan=(dx,dy)=>{if(view==='2d'){const k=2*cam.zoom/cv.clientHeight;cam.t.x-=dx*k;cam.t.z-=dy*k}else{const k=cam.r*.0011,s=Math.sin(cam.th),c=Math.cos(cam.th);cam.t.x-=(dx*c+dy*s)*k;cam.t.z-=(-dx*s+dy*c)*k}};
-const zoom=k=>{cam.zoom=Math.min(20,Math.max(1,cam.zoom*k));cam.r=Math.min(55,Math.max(2.5,cam.r*k));draw()};
+const pan=(dx,dy)=>{moved=true;if(view==='2d'){const k=2*cam.zoom/cv.clientHeight;if(rot){cam.t.z-=dx*k;cam.t.x+=dy*k}else{cam.t.x-=dx*k;cam.t.z-=dy*k}}else{const k=cam.r*.0011,s=Math.sin(cam.th),c=Math.cos(cam.th);cam.t.x-=(dx*c+dy*s)*k;cam.t.z-=(-dx*s+dy*c)*k}};
+const zoom=k=>{moved=true;cam.zoom=Math.min(20,Math.max(1,cam.zoom*k));cam.r=Math.min(55,Math.max(2.5,cam.r*k));draw()};
 cv.oncontextmenu=e=>e.preventDefault();
-cv.onpointerdown=e=>{cv.focus({preventScroll:true});cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);
+cv.onpointerdown=e=>{menu(false);bc.remove('sheet');cv.focus({preventScroll:true});cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);
  if(ptr.size===2){if(act?.k==='item'){items.set(act.id,act.from);place(act.from)}dragId=null;act={k:'pinch'};return}
  act={k:e.button===2||e.button===1||e.shiftKey?'pan':view==='2d'?'pan':'orbit',m:0};if(view==='walk'||e.button)return;cast(e);
  if(measuring){act.k='measure';return}
@@ -431,7 +477,7 @@ cv.onpointermove=e=>{const p=ptr.get(e.pointerId);if(!p||!act)return;const dx=e.
  if(act.k==='pinch'){const q=[...ptr.entries()].find(x=>x[0]!==e.pointerId)?.[1];if(q){const a=Math.hypot(p[0]-q[0],p[1]-q[1]),b=Math.hypot(e.clientX-q[0],e.clientY-q[1]);if(view!=='walk'){pan(dx/2,dy/2);if(a>0&&b>0)zoom(a/b)}}}
  else{act.m+=Math.abs(dx)+Math.abs(dy);if(act.m>4||act.k!=='item'){
  if(act.k==='item'){cast(e);const g=ground(act.y);if(g){const i={...items.get(act.id),x:g.x+act.ox,z:g.z+act.oz};const gd=floor===3;i.x=Math.max(-5,Math.min(gd?5.3:8,Math.round(i.x*100)/100));i.z=Math.max(gd?-14:-4,Math.min(gd?17.6:16,Math.round(i.z*100)/100));snap(i);items.set(i.id,i);place(i)}}
- else if(act.k==='pan')pan(dx,dy);else if(act.k==='orbit'){if(view==='walk'){cam.yaw+=dx*.005;cam.pit=Math.max(-1.2,Math.min(1.2,cam.pit+dy*.004))}else{cam.th-=dx*.007;cam.ph=Math.max(.05,Math.min(1.45,cam.ph-dy*.006))}}}}
+ else if(act.k==='pan')pan(dx,dy);else if(act.k==='orbit'){if(view==='walk'){cam.yaw+=dx*.005;cam.pit=Math.max(-1.2,Math.min(1.2,cam.pit+dy*.004))}else{moved=true;cam.th-=dx*.007;cam.ph=Math.max(.05,Math.min(1.45,cam.ph-dy*.006))}}}}
  ptr.set(e.pointerId,[e.clientX,e.clientY]);draw()};
 const up=e=>{if(!ptr.delete(e.pointerId)||!act)return;if(act.k==='item'){dragId=null;const n=items.get(act.id);if(act.m>4&&n){items.set(act.id,act.from);change([[act.id,n]])}}
  else if(act.k==='measure'&&e.type==='pointerup'){cast(e);const g=ground(0);if(g){if(mpts.length>1)mpts=[];mpts.push([g.x,g.z])}hint()}
@@ -450,7 +496,7 @@ function walkStep(){const n=performance.now(),dt=Math.min(.05,(n-last)/1000);las
  cam.yaw+=((keys.has('ArrowLeft')?1:0)-(keys.has('ArrowRight')?1:0))*1.7*dt;const f=(keys.has('ArrowUp')?1:0)-(keys.has('ArrowDown')?1:0),s=(keys.has('d')?1:0)-(keys.has('a')?1:0),v=1.9*dt,dx=(-Math.sin(cam.yaw)*f+Math.cos(cam.yaw)*s)*v,dz=(-Math.cos(cam.yaw)*f-Math.sin(cam.yaw)*s)*v;
  const free=(x,z)=>{const b=boxOf([x-.17,z-.17,x+.17,z+.17]);return!solids.some(o=>o.h>.3&&(o.lo||0)<1.7&&hit(b,o.p))&&(!FL[floor].attic||roof(x,z)>1.72)};
  if(free(cam.pos.x+dx,cam.pos.z))cam.pos.x+=dx;if(free(cam.pos.x,cam.pos.z+dz))cam.pos.z+=dz;return true}
-const ro=new ResizeObserver(draw);ro.observe(cv);
+let ori=null;const ro=new ResizeObserver(()=>{const o=cv.clientWidth>cv.clientHeight,f=o!==ori;ori=o;if(phone.matches&&!act&&view!=='walk'&&(f||!moved))resetCam();draw()});phone.addEventListener('change',()=>{dock();if(view!=='walk')resetCam()});ro.observe(cv);
 set();resetCam();$('load').remove();frame();
 const start=d=>{if(d&&d.vr){vr=d.vr;view=d.view;high=d.high;set('f',d.floor);sel=d.sel}boot()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({floor,view,vr,sel,high}));hot?.ready?hot.ready(start):start();
